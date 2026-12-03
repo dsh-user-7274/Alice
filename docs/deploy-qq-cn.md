@@ -29,6 +29,25 @@ runtime/src/llm/gateway.ts  ->  GATEWAY_URL = "https://c-z0-api-01.hash070.com/v
 | 入站 | 不需要公网端口。NapCat WebUI（默认 6099）不要暴露公网，用 SSH 隧道 |
 | 账号 | 一个 **QQ 小号**（机器人用真实账号有封号风险，别用主号） |
 
+### 需要海外访问能力吗？
+
+**不需要。** 运行期只连两处，全部境内可达：
+
+- `https://c-z0-api-01.hash070.com`：大陆优化 CDN（模型调用）；
+- QQ / NapCat：腾讯服务器（QQ 登录与收发消息）。
+
+只有安装阶段和可选功能可能碰到海外资源：
+
+| 场景 | 说明 |
+| --- | --- |
+| npm / pnpm 下载慢 | 可先 `npm config set registry https://registry.npmmirror.com`（pnpm 用 `pnpm config set registry ...`），装完可切回 |
+| `git clone` GitHub 失败 | 在能访问的机器上 clone 后打包上传，或使用镜像加速；这是安装期一次性动作 |
+| Exa 联网搜索 | 需要访问 `api.exa.ai`（海外）；不配 `EXA_API_KEY` 时「查一下」能力自动隐藏，不影响其他功能 |
+| ElevenLabs 语音 | 需要海外访问；国内可改用 MiniMax（`TTS_PROVIDER=minimax`，国内站点可达） |
+| 贴纸标注模型 | 从 HuggingFace 下载（海外）；不装也能跑，只是少角色/尺度描述 |
+
+结论：一台**纯国内网络、不能翻墙**的机器可以完整跑「QQ + 大陆 CDN」模式；装的时候给 npm 配个国内镜像更省事。
+
 ---
 
 ## 2. 安装 Node 与项目
